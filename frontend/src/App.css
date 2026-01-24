@@ -1,0 +1,351 @@
+/* Global App Styles */
+.app {
+  min-height: 100vh;
+  /* Moving Galaxy Light Mode */
+  background-color: #f0f4ff;
+  background-image:
+    radial-gradient(at 0% 0%, hsla(253, 16%, 70%, 0.2) 0, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(225, 39%, 80%, 0.2) 0, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(339, 49%, 80%, 0.2) 0, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(253, 16%, 70%, 0.2) 0, transparent 50%),
+    radial-gradient(at 100% 50%, hsla(339, 49%, 80%, 0.2) 0, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(225, 39%, 80%, 0.2) 0, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(253, 16%, 70%, 0.2) 0, transparent 50%);
+  background-size: 200% 200%;
+  animation: galaxyMove 20s ease infinite;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  transition: opacity 0.5s ease;
+  /* Transition opacity if needed, background animation handles itself */
+}
+
+@keyframes galaxyMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+body.dark-mode .app {
+  background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+}
+
+body.dark-mode {
+  --bg-primary: #1f2937;
+  --bg-secondary: #111827;
+  --bg-card: #374151;
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --border-color: #4b5563;
+}
+
+
+/* Mobile-first responsive breakpoints */
+:root {
+  --primary-color: #667eea;
+  --secondary-color: #764ba2;
+  /* Added missing variable */
+  --text-primary: #000000;
+  --text-secondary: #000000;
+  --bg-card: #ffffff;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --border-color: #e5e7eb;
+
+  body.dark-mode .app {
+    /* Ember Gradient Background */
+    background: radial-gradient(circle at top left, #29150d 0%, #000000 60%, #1a0b05 100%);
+  }
+
+  body.dark-mode {
+    --bg-primary: #000000;
+    --bg-secondary: transparent;
+    /* Use main background */
+    --bg-card: linear-gradient(180deg, rgba(35, 20, 15, 0.8) 0%, rgba(10, 5, 2, 0.9) 100%);
+    --text-primary: #ffffff;
+    --text-secondary: #d1d5db;
+    --border-color: #3d1b0b;
+    /* Dark amber border */
+    --primary-color: #ff7b00;
+    /* Orange accent */
+  }
+
+  /* Ensure global text color inheritance in dark mode */
+  body.dark-mode * {
+    border-color: var(--border-color);
+  }
+
+  /* Force white icons in dark mode */
+  body.dark-mode svg,
+  body.dark-mode .floating-menu-btn,
+  body.dark-mode button:not(.delete-button):not(.create-user-button) {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+  }
+
+  body.dark-mode h1,
+  body.dark-mode h2,
+  body.dark-mode h3,
+  body.dark-mode h4,
+  body.dark-mode h5,
+  body.dark-mode h6,
+  body.dark-mode p,
+  body.dark-mode span,
+  body.dark-mode div,
+  body.dark-mode label,
+  body.dark-mode input,
+  body.dark-mode button {
+    color: var(--text-primary);
+  }
+
+  /* Specific overrides for inputs in dark mode */
+  body.dark-mode input,
+  body.dark-mode select,
+  body.dark-mode textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #5c2e15;
+  }
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+}
+
+/* Global reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Button focus styles */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Global animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+/* Utility classes */
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.5s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.scale-in {
+  animation: scaleIn 0.4s ease-out;
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Loading shimmer effect */
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Responsive utilities */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.grid {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  :root {
+    font-size: 14px;
+    /* Reduce base font size */
+    --spacing-lg: 1rem;
+    /* Tighter spacing */
+    --spacing-xl: 1.5rem;
+    --spacing-2xl: 2rem;
+  }
+
+  h1 {
+    font-size: 1.5rem !important;
+  }
+
+  h2 {
+    font-size: 1.2rem !important;
+  }
+
+  h3 {
+    font-size: 1rem !important;
+  }
+
+  .property-list {
+    padding: var(--spacing-md);
+  }
+
+  /* Make icons smaller globally on mobile */
+  svg {
+    transform: scale(0.9);
+  }
+}
+
+/* Smooth transitions for interactive elements */
+.transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-fast {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-slow {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
